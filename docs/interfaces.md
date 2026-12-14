@@ -168,10 +168,14 @@ M4 事件规则（`events.rules.*`，来自 events.json）：`chance=0.35`、`co
 
 ```gdscript
 WeekLog.add(category:String, text:String, value=null, formula:="") -> void   # 写入 GameState.log
-SaveSystem.autosave() -> bool      # user://save_auto.json，旧档复制为 save_auto.bak.json
-SaveSystem.load_auto() -> bool
+SaveSystem.autosave() -> bool      # user://save_auto.json，旧档复制为 save_auto.bak.json；写后读回文本哈希校验
+SaveSystem.load_auto() -> bool     # 解析 → migrate(v) → GameState.from_dict
+SaveSystem.migrate(d:Dictionary) -> Dictionary   # version < CURRENT_VERSION 时迁移（链尾追加新版本）
+SaveSystem.state_hash(d:Dictionary) -> int       # 规范化（数值统一 float）后的哈希
 ```
-迁移 `migrate(v)` 与哈希校验由 qa 在 T6.1 实现。
+- 注：Godot 的 `JSON.parse_string` 对浮点有精度损失，哈希校验按「文件文本哈希」实现（防磁盘损坏）；`state_hash` 为规范化内存哈希，供调试比对。
+- 调试面板：`ui/debug/debug_panel.gd`（F12，仅 debug 构建）：加资金、设置属性、跳周、生成指定品质项目并直接上线、真实能力/Bug、rng 日志、导出状态 JSON。
+- 无头模拟：`tests/sim/run_sim.gd -- --seed=N --strategy=quality|greedy|idle`，输出 `user://sim_<strategy>_<seed>.csv`（每周 cash/fame/rep/审核分）。
 
 ## 9. 测试
 

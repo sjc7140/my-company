@@ -63,7 +63,10 @@ func _ready() -> void:
 	GameState.tutorial_trigger.connect(_on_tutorial_trigger)
 	TimeController.week_settled.connect(_on_week_settled)
 	_tabs.tab_changed.connect(_on_tab_changed)
-	(_tab_nodes[0] as Control).launch_requested.connect(_on_launch_requested)
+	_tab_nodes[0].launch_requested.connect(_on_launch_requested)
+	if OS.is_debug_build() or bool(Config.get_value("balance.debug.panel_always", false)):
+		var dbg: Control = load("res://ui/debug/debug_panel.gd").new()
+		add_child(dbg)
 
 
 func _on_launch_requested(project_id: int) -> void:
