@@ -59,9 +59,17 @@ func _step10_award_audit() -> void:
 		return
 	WeekLog.add("award", "年度大奖评选", GameState.year())
 	Systems.award.run()
-	if GameState.week_index in Config.get_value("father.audit_weeks"):
+	if is_audit_week(GameState.week_index):
 		WeekLog.add("audit", "父亲审核", GameState.week_index)
 		Systems.father.audit()
+
+
+## JSON 读入的数字是 float，不能直接用 int in Array 判断。
+func is_audit_week(w: int) -> bool:
+	for x in Config.get_value("father.audit_weeks", []):
+		if int(x) == w:
+			return true
+	return false
 
 
 func _step11_check_lose() -> void:
