@@ -42,7 +42,7 @@ Config.errors: Array            # 校验失败信息，非空即为配置错误
 | traits.json / candidates.json | 特质、候选人模板 | employee（待建） |
 | project_sizes.json / channels.json / pricing.json | 体量、渠道、定价 | project（待建） |
 | events.json | 18 个事件 | event（已建） |
-| tutorial.json | 教程卡 | ui（待建） |
+| tutorial.json | 教程卡 | ui（已建） |
 
 ## 3. Rng
 
@@ -183,3 +183,21 @@ SaveSystem.load_auto() -> bool
 
 1. 初始员工姓名、总监擅长类型的生成规则沿用候选人规则（姓名池待 T1.2 的 candidates.json）。
 2. 存档 `version` 迁移策略待 T6.1 定义。
+M5 事件规则（`events.rules.*`，来自 events.json）：`chance=0.35`、`cooldown=26`、`newbie_weeks=4`、`streak_n=2`、`streak_mult=2.0`、`cash_loss_ratio`、`favor_floor`。
+
+### M5 UI 契约（09_界面与教程.md）
+
+```text
+ui/main.tscn（Main Control）
+├─ top_bar（ui/top_bar.gd）：年/周、资金（cash_warning 时红字）、预计净流量、知名度、声誉、风评、父亲好感、下次审核+预估分、[结束本周]
+├─ TabContainer：项目 | 员工 | 招聘 | 财务 | 公司 | 帮助
+└─ 弹窗（ui/popups/*.gd，PanelContainer，默认隐藏）
+    week_summary / launch_panel / reward_choice / event_choice / award_popup / game_over / tutorial
+```
+
+- 页签脚本（`ui/tabs/tab_*.gd`，extends Control）：程序化构建；`refresh()` 在 `GameState.state_changed` 时由 main.gd 调用。
+- 弹窗方法：`week_summary.show_summary()`、`launch_panel.show_for(project_id)`、`reward_choice.show_reward()`、`event_choice.show_event()`、`award_popup.show_awards(new)`、`game_over.show_over(reason)/show_victory(result)`、`tutorial.show_card(key)`。
+- UI 只读 GameState、只调 Commands；预估值调 Systems 接口（`economy.avg_net_flow/cash_warning`、`father.preview_score`、`project.preview_launch`、`market.heat_of/label`）。
+- 教程触发：GameState 发 `tutorial_trigger`（start），main.gd 在命令后检查 hire/familiar/project/test/launch/settle/cashflow/audit 并写 `tutorial_seen`。
+
+M5 实现文件清单：`ui/main.gd`、`ui/top_bar.gd`、`ui/tabs/tab_project.gd`、`tab_employee.gd`、`tab_recruit.gd`、`tab_finance.gd`、`tab_company.gd`、`tab_help.gd`、`ui/popups/week_summary.gd`、`launch_panel.gd`、`reward_choice.gd`、`event_choice.gd`、`award_popup.gd`、`game_over.gd`、`tutorial.gd`、`data/tutorial.json`、`tests/unit/test_m5.gd`。

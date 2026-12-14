@@ -1,4 +1,5 @@
 {
+  "seed": 7,
   "total_weeks": 520,
   "start_year": 2015,
   "company": {"cash": 500.0, "fame": 10.0, "reputation": 50.0, "corp_rating": 50.0, "father_favor": 60.0},
