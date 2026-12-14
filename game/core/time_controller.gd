@@ -44,6 +44,7 @@ func _step9_cleanup() -> void:
 	Systems.employee.advance_week()
 	Systems.employee.refresh_candidates()
 	Systems.market.tick()
+	Systems.reputation.weekly_tick()
 	var kept: Array = []
 	for b in GameState.company["buffs"]:
 		if int(b.get("until_week", 0)) > GameState.week_index:

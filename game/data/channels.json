@@ -1,0 +1,5 @@
+{
+  "indie":  {"name": "独立平台", "unlock_market": 0,   "mult": 1.00, "cut": 0.30, "size_fit": {"L": 0.7}},
+  "mall":   {"name": "综合商城", "unlock_market": 120, "mult": 1.60, "cut": 0.35, "size_fit": {}},
+  "major":  {"name": "大型发行", "unlock_market": 250, "mult": 2.20, "cut": 0.40, "size_fit": {"S": 0.8}}
+}

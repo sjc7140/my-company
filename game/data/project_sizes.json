@@ -1,0 +1,12 @@
+{
+  "S": {"dev_need": 480, "art_need": 160, "price": 48, "audience": 50000, "cap": {"dev": 4, "art": 2, "qa": 2}, "director_min": 0, "marketing_ref": 20},
+  "M": {"dev_need": 2400, "art_need": 800, "price": 88, "audience": 200000, "cap": {"dev": 10, "art": 5, "qa": 5}, "director_min": 45, "marketing_ref": 100},
+  "L": {"dev_need": 8000, "art_need": 3000, "price": 128, "audience": 800000, "cap": {"dev": 20, "art": 10, "qa": 10}, "director_min": 65, "marketing_ref": 300},
+  "bug_rate": 0.08,
+  "quality": {"dev_w": 0.45, "art_w": 0.30, "director_w": 0.15, "base": 10, "bug_penalty": 40},
+  "report": {"err_k": 0.004, "smooth_prev": 0.7, "smooth_new": 0.3},
+  "bug_estimate": {"eps_min": 0.05, "eps_base": 0.5, "eps_qa_div": 400,
+    "labels": [{"max": 0.05, "text": "几乎无 Bug"}, {"max": 0.10, "text": "少量 Bug"}, {"max": 0.20, "text": "明显 Bug"}, {"max": 0.40, "text": "大量 Bug"}, {"max": 1.01, "text": "不可玩"}]},
+  "marketing_step": 5,
+  "marketing_max_mult": 2
+}

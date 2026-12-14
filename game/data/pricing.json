@@ -1,0 +1,5 @@
+{
+  "low":      {"name": "低价", "price_mult": 0.80, "sales_mult": 1.25},
+  "standard": {"name": "标准", "price_mult": 1.00, "sales_mult": 1.00},
+  "high":     {"name": "高价", "price_mult": 1.35, "sales_mult": 0.68}
+}
