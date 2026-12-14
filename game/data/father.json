@@ -5,9 +5,9 @@
   "favor_fail": -15,
   "max_fails": 3,
   "score": {
-    "reserve_weeks": 12, "flow_offset": 0.20, "flow_span": 0.40,
-    "health_reserve_w": 0.60, "health_flow_w": 0.40,
-    "target_base": 100, "target_growth": 1.55, "income_weeks": 52, "flow_weeks": 12,
+    "reserve_weeks": 12, "flow_offset": 0.30, "flow_span": 0.55,
+    "health_reserve_w": 0.75, "health_flow_w": 0.25,
+    "target_base": 100, "target_growth": 1.55, "income_weeks": 52, "flow_weeks": 52,
     "weights": {"health": 60, "growth": 15, "fame": 10, "reputation": 10, "corp_rating": 5},
     "weak_count": 2
   },

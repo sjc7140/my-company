@@ -2,7 +2,7 @@
   "output": {"inspire_mult": 1.5, "dev_rate": 0.40, "art_rate": 0.25, "qa_rate": 0.08, "familiar_weeks": 2, "overtime_mult": 1.25, "buff_mult": 1.10},
   "state_eff": {"happy": 1.05, "normal": 1.00, "down": 0.80, "quitting": 0.60},
   "stress": {
-    "working": 3, "idle": -4, "overtime": 10, "outsource": 8,
+    "working": 2, "idle": -5, "overtime": 10, "outsource": 8,
     "state_thresholds": {"normal": 40, "down": 70, "quitting": 90},
     "motivate_base": 0.05, "motivate_hr_div": 2000, "motivate_max": 0.15, "motivate_reset": 50, "neg_trait_chance": 0.20,
     "quit_base": 0.25, "quit_hr_div": 1000, "quit_min": 0.10, "risk_show_hr": 60
@@ -35,12 +35,12 @@
     "preview_half_min": 0.10, "preview_half_base": 0.40, "preview_half_k": 0.001
   },
   "reputation": {
-    "launch_table": [{"min": 80, "delta": 6}, {"min": 65, "delta": 3}, {"min": 50, "delta": 0}, {"min": 35, "delta": -5}, {"min": 0, "delta": -10}],
+    "launch_table": [{"min": 80, "delta": 7}, {"min": 65, "delta": 4}, {"min": 50, "delta": 2}, {"min": 35, "delta": -4}, {"min": 0, "delta": -9}],
     "bug_ratio_bad": 0.20, "bug_ratio_delta": -4, "match_bad": 0.85, "match_delta": -2,
     "low_price_q": 60, "low_price_delta": 1, "high_price_q": 85, "high_price_delta": -2,
     "redeem": {"rep_below": 20, "q_min": 75, "bug_max": 0.10, "delta": 4, "cooldown": 52},
-    "fame": {"base": 1, "q1": 65, "q1_add": 2, "q2": 80, "q2_add": 3, "hit_add": 2, "week_cap": 8},
-    "decay": {"idle_weeks": 26, "per_week": -0.2, "floor": 5},
+    "fame": {"base": 2, "q1": 65, "q1_add": 2, "q2": 80, "q2_add": 3, "hit_add": 2, "week_cap": 8},
+    "decay": {"idle_weeks": 78, "per_week": -0.05, "floor": 5},
     "corp": {"down_period": 4, "down_ratio": 0.5, "down_delta": -2, "calm_period": 13, "calm_stress": 40, "calm_delta": 2, "year_cash_delta": 2}
   }
 }

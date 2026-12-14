@@ -205,3 +205,10 @@ ui/main.tscn（Main Control）
 - 教程触发：GameState 发 `tutorial_trigger`（start），main.gd 在命令后检查 hire/familiar/project/test/launch/settle/cashflow/audit 并写 `tutorial_seen`。
 
 M5 实现文件清单：`ui/main.gd`、`ui/top_bar.gd`、`ui/tabs/tab_project.gd`、`tab_employee.gd`、`tab_recruit.gd`、`tab_finance.gd`、`tab_company.gd`、`tab_help.gd`、`ui/popups/week_summary.gd`、`launch_panel.gd`、`reward_choice.gd`、`event_choice.gd`、`award_popup.gd`、`game_over.gd`、`tutorial.gd`、`data/tutorial.json`、`tests/unit/test_m5.gd`。
+
+### M6/M7 补充
+
+- 调试面板：`ui/debug/debug_panel.gd`（F12，仅 debug 构建）：加资金、设置属性、跳周、生成指定品质项目并直接上线、真实能力/Bug、rng 日志、导出状态 JSON。
+- 无头模拟：`tests/sim/run_sim.gd -- --seed=N --strategy=quality|greedy|idle` → `user://sim_<strategy>_<seed>.csv`（每周 cash/fame/rep/审核分）+ stdout 报告（审核通过数、每次上线品质/首周、第 1 作与第 3 年后首周对比）。
+- 像素占位图：`assets/pixel/*.png`（8×8 图案放大 4 倍，统一调色板）；生成器 `tools/gen_pixel_art.gd`（`godot --headless -s res://tools/gen_pixel_art.gd`）。
+- 平衡调参只改 `data/*.json`，过程与结果见 [平衡日志.md](平衡日志.md)。

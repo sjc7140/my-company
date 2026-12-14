@@ -45,9 +45,9 @@ func _run() -> void:
 	_eq("mkt", pj.marketing_coef(20.0, 20.0, s), 1.5)
 	_eq("mkt_cap", pj.marketing_coef(100.0, 20.0, s), 2.0)
 	# 声誉表 M05 §1.1
-	_eq("rep_d80", rep.rep_delta(80.0, 0.05, 1.0, "standard"), 6.0)
-	_eq("rep_d40_bad", rep.rep_delta(40.0, 0.5, 0.8, "high"), -13.0)
-	_eq("fame_gain", rep.fame_gain(85.0, 60000, 50000.0), 8.0)
+	_eq("rep_d80", rep.rep_delta(80.0, 0.05, 1.0, "standard"), 7.0)   # launch_table 调优后 q≥80 +7
+	_eq("rep_d40_bad", rep.rep_delta(40.0, 0.5, 0.8, "high"), -12.0)  # -4-4-2-2
+	_eq("fame_gain", rep.fame_gain(85.0, 60000, 50000.0), 9.0)  # base 2 + q1 2 + q2 3 + hit 2
 	# 立项校验 M04 §11
 	gs.new_game(7)
 	var dir: Dictionary = {}

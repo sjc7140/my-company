@@ -33,13 +33,14 @@ func _run() -> void:
 	# 年度目标
 	_eq("target1", fa.year_target(1), 100.0)
 	_eq("target4", fa.year_target(4), 100.0 * pow(1.55, 3))
-	# 手算：储备满分(1)、现金流 0.5、成长 0、知名度 10、声誉 50、风评 50 → 48+0+1+5+2.5 = 56.5
+	# 手算：新档无结算周 → avg_flow=0 → flow=(0+0.3F)/(0.55F)=0.545；储备满分(1) → health=0.75+0.25×0.545=0.886
+	# 知名度 10、声誉 50、风评 50、成长 0 → 60×0.886+0+1+5+2.5 = 61.68
 	gs.new_game(3)
 	gs.company["cash"] = 1000.0
-	_eq("score_fail", fa.preview_score()["total"], 56.5)
-	_eq("weak", fa.preview_score()["weak"], ["growth", "health"])  # 失分：成长 15 > 现金健康 12
+	_eq("score_fail", fa.preview_score()["total"], 61.6818181818182)
+	_eq("weak", fa.preview_score()["weak"], ["growth", "fame"])  # 失分：成长 15 > 知名度 9 > 现金健康 6.8
 	sys.economy.add("income", "sales", 100.0)
-	_eq("score_pass", fa.preview_score()["total"], 71.5)
+	_eq("score_pass", fa.preview_score()["total"], 76.6818181818182)
 	fa.audit()
 	_eq("favor_pass", gs.company["father_favor"], 70.0)
 	_eq("pending", gs.pending_choice != null, true)
