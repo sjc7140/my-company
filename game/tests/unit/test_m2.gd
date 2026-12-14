@@ -31,6 +31,7 @@ func _run() -> void:
 	var sys: Node = root.get_node("Systems")
 	var pj: RefCounted = sys.project
 	var rep: RefCounted = sys.reputation
+	cfg.data["events"]["rules"]["chance"] = 0.0  # 关闭随机事件，保证流程确定
 	var q: Dictionary = cfg.get_value("project_sizes.quality")
 	var s: Dictionary = cfg.get_value("balance.sales")
 	# 品质 M04 §5

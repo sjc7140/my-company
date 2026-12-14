@@ -30,7 +30,8 @@ func _run() -> int:
 		return _fail("初始员工数应为 7，实际 %d" % gs.employees.size())
 	for i in WEEKS:
 		if gs.pending_choice != null:
-			var c: Dictionary = cmd.choose_reward("cash")
+			var is_reward: bool = str(gs.pending_choice.get("type", "")) == "reward"
+			var c: Dictionary = cmd.choose_reward("cash") if is_reward else cmd.resolve_choice("raise")
 			if not c["ok"]:
 				return _fail("第 %d 周选择奖励失败：%s" % [i + 1, c["reason"]])
 		if float(gs.company["cash"]) < 2.0 * float(root.get_node("Systems").economy.fixed_cost()):

@@ -132,6 +132,9 @@ func weekly_output(emp: Dictionary, kind: String) -> float:
 	var f: Dictionary = emp.get("week_flags", {})
 	if int(f.get("week", -1)) == GameState.week_index and (f.get("zero", false) or f.get("absent", false)):
 		return 0.0
+	var ef: Dictionary = emp.get("event_flags", {})
+	if int(ef.get("week", -1)) == GameState.week_index and ef.get("zero", false):
+		return 0.0  # M07 E04 员工生病
 	return float(emp["ability"]) * _bf("output.%s_rate" % kind) * personal_mult(emp, kind)
 
 
@@ -148,6 +151,9 @@ func personal_mult(emp: Dictionary, kind: String) -> float:
 	var f: Dictionary = emp.get("week_flags", {})
 	if int(f.get("week", -1)) == GameState.week_index and f.get("boost", false):
 		m *= _bf("output.inspire_mult")
+	var ef: Dictionary = emp.get("event_flags", {})
+	if int(ef.get("week", -1)) == GameState.week_index and ef.get("boost", false):
+		m *= _bf("output.inspire_mult")  # M07 E05 灵感爆发
 	return m
 
 

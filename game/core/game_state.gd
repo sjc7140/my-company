@@ -51,8 +51,8 @@ func _reset_defaults() -> void:
 	projects = []
 	ledger = []
 	weekly_summary = []
-	market = {"heat": {}}
-	events = {"cooldown": {}, "neg_streak": 0, "history": []}
+	market = {"heat": {}, "mods": []}
+	events = {"cooldown": {}, "neg_streak": 0, "history": [], "timed": []}
 	awards = []
 	audits = []
 	pending_choice = null

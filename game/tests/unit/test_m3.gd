@@ -81,7 +81,10 @@ func _run() -> void:
 	var guard := 0
 	while gs.phase == "playing" and guard < 520:
 		if gs.pending_choice != null:
-			fa.cmd_choose_reward("cash")
+			if gs.pending_choice["type"] == "reward":
+				fa.cmd_choose_reward("cash")
+			else:
+				sys.event.cmd_resolve_choice("raise")
 		tc.end_week()
 		guard += 1
 	_eq("idle_lost", gs.phase, "lost")

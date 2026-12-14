@@ -25,7 +25,8 @@
   "project": {
     "director_genres": [{"min_ability": 0, "count": 2}, {"min_ability": 50, "count": 4}, {"min_ability": 70, "count": 6}]
   },
-  "market": {"heat_init_min": 0.85, "heat_init_max": 1.15, "heat_period": 26, "heat_drift": 0.12, "heat_revert": 0.2, "heat_min": 0.70, "heat_max": 1.30},
+  "market": {"heat_init_min": 0.85, "heat_init_max": 1.15, "heat_period": 26, "heat_drift": 0.12, "heat_revert": 0.2, "heat_min": 0.70, "heat_max": 1.30,
+    "heat_labels": [{"min": 1.15, "label": "火热"}, {"min": 0.95, "label": "正常"}, {"min": 0.85, "label": "冷门"}, {"min": 0, "label": "低迷"}]},
   "sales": {
     "tail": [1.00, 0.55, 0.35, 0.24, 0.17, 0.12, 0.08, 0.05], "yuan_per_wan": 10000,
     "fame_a": 0.35, "fame_b": 1.15, "fame_exp": 0.75, "quality_a": 0.45, "quality_b": 0.85,

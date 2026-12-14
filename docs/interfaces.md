@@ -41,7 +41,7 @@ Config.errors: Array            # 校验失败信息，非空即为配置错误
 | genres.json | 类型列表与名称 | event |
 | traits.json / candidates.json | 特质、候选人模板 | employee（待建） |
 | project_sizes.json / channels.json / pricing.json | 体量、渠道、定价 | project（待建） |
-| events.json | 18 个事件 | event（待建） |
+| events.json | 18 个事件 | event（已建） |
 | tutorial.json | 教程卡 | ui（待建） |
 
 ## 3. Rng
@@ -65,6 +65,12 @@ Rng.draw_log: Array                     # "[rng] tag=value"，最多保留 2000 
 ## 4. GameState
 
 字段与 M01 §2 完全一致：`version, seed, rng, week_index, phase, lose_reason, company, employees, candidates, projects, ledger, weekly_summary, market, events, awards, audits, pending_choice, tutorial_seen, recruit, week_actions, log, next_id`。
+
+M4 新增字段：
+- `market.mods`：`Array[{genre, delta, until}]`，事件临时热度修改，到期由 `market.tick()` 恢复。
+- `events.timed`：`Array[{target:"rent", delta, until}]`，租金类定时效果，到期由 `effect_resolver.expire()` 恢复。
+- `employee.event_flags`：`{week, zero?, boost?}`，E04 下周产出 0 / E05 下周产出 ×1.5。
+- `pending_choice`：`{type:"event", event_id, emp_id, options}`，事件选择型（E07）；type 为 `"reward"` 时是父亲奖励三选一。
 
 ```gdscript
 GameState.new_game(seed:int) -> void     # 读 initial.json，生成 7 名初始员工，调用 market.init_heat()
@@ -109,20 +115,54 @@ TimeController.end_week() -> Dictionary  # {ok, reason, summary}
 
 通过 `Systems.economy / employee / project / reputation / father / award / event / market / trait_resolver / effect_resolver` 调用；测试时可直接替换成 mock：`Systems.economy = MockEconomy.new()`；`Systems.reset()` 恢复真实实现。各 System 为 `RefCounted`，System 之间不互相持有引用。
 
-签名见协作说明 §4，此处只列 M0 状态：
+签名见协作说明 §4，此处只列 M0 状态（M1–M3 已实现，M4 签名如下）：
 
-| 文件 | M0 状态 | 负责任务 |
+### M4 新增接口签名
+
+```gdscript
+# market.gd（T4.1）
+market.init_heat() -> void                       # 每类 rand(heat_init_min, heat_init_max)，初始化 market.mods=[]
+market.tick() -> void                            # 步骤 9：先恢复到期临时修改；heat_period 的倍数周漂移+回归+clamp
+market.drift_formula(h, r, k, lo, hi) -> float   # static：h+=r；h+=(1-h)*k；clamp(lo,hi)
+market.mod_sum(g) -> float                       # 类型 g 的生效临时修改总和
+market.add_temp(genre, delta, duration, reason) -> void   # 临时修改热度，duration 周后恢复
+market.heat_of(g) -> float                       # 类型 g 当前热度
+market.label(h) -> float -> String                # heat_labels 表：≥1.15 火热 / ≥0.95 正常 / ≥0.85 冷门 / 其余 低迷
+
+# effect_resolver.gd（T4.2）
+effect_resolver.apply(effect, ctx) -> void       # {target, op, value, duration}；可选 base、cond/else_value
+effect_resolver.value_of(effect, ctx) -> float   # cond 不满足取 else_value；base 时 value×stat(base)
+effect_resolver.stat(key, ctx) -> float          # fixed_cost / week_sales / cash_weeks / last_quality
+effect_resolver.cap_loss(loss, cash, ratio) -> float   # static：min(loss, cash×ratio)
+effect_resolver.favor_delta(cur, v, floor_v) -> float   # static：好感最低保留 floor
+effect_resolver.expire() -> void                 # 步骤 8 开头：events.timed 到期恢复（租金）
+
+# event.gd（T4.3–T4.4）
+event.defs() -> Array
+event.find_def(id) -> Dictionary
+event.roll() -> void                             # 步骤 8：chance 触发，weighted_pick 后 fire
+event.candidates() -> Array                      # 全池 - 冷却 - 本周互斥组 - 新手期 severe - 条件不满足；
+                                                 # 审核周且已失败 max_fails-1 次只保留正面；审核周不出选择型
+event.weight_of(ev, streak) -> float             # 连续 ≥streak_n 次负面后，正面/中性权重 ×streak_mult
+event.cond_ok(cond) -> bool                      # phase/has_launched/min_fame/min_emps/min_week/rarity
+event.fire(ev) -> void                            # 记冷却/互斥组/neg_streak；选择型写 pending_choice(type="event")
+event.cmd_resolve_choice(option) -> Dictionary   # 校验 pending_choice，apply 选项效果，清空 pending_choice
+```
+
+M4 事件规则（`events.rules.*`，来自 events.json）：`chance=0.35`、`cooldown=26`、`newbie_weeks=4`、`streak_n=2`、`streak_mult=2.0`、`cash_loss_ratio`、`favor_floor`。
+
+| 文件 | M4 状态 | 负责任务 |
 |---|---|---|
-| economy.gd | `add / fixed_cost / avg_net_flow / income_sum / close_week / available_financing` 已有最小实现；`pay_costs / forecast_next_week` 为 stub | T1.1 |
-| employee.gd | `create_employee`（含 `salary_formula`、总监擅长类型）、`hr_total / market_total` 已实现；其余 stub | T1.2–T1.5 |
-| trait_resolver.gd | `resolve(emp, stat, base) -> float` stub | T1.6 |
-| project.gd | 全部 stub | T2.1–T2.5 |
-| reputation.gd | `change` 已实现（clamp + 日志）；其余 stub | T2.6 |
-| father.gd | 全部 stub | T3.1–T3.3 |
-| award.gd | stub，`rival_score` 返回 0 | T3.4 |
-| market.gd | `init_heat` 已实现；`tick` stub | T4.1 |
-| effect_resolver.gd | stub | T4.2 |
-| event.gd | stub | T4.3–T4.4 |
+| economy.gd | 已实现 | T1.1 完成 |
+| employee.gd | 已实现（含 `event_flags`） | T1.2–T1.5 完成 |
+| trait_resolver.gd | 已实现 | T1.6 完成 |
+| project.gd | 已实现 | T2.1–T2.5 完成 |
+| reputation.gd | 已实现 | T2.6 完成 |
+| father.gd | 已实现 | T3.1–T3.3 完成 |
+| award.gd | 已实现 | T3.4 完成 |
+| market.gd | 已实现 T4.1：`init_heat / tick / drift_formula / mod_sum / add_temp / heat_of / label` | T4.1 完成 |
+| effect_resolver.gd | 已实现 T4.2：`apply / value_of / stat / cap_loss / favor_delta / expire` | T4.2 完成 |
+| event.gd | 已实现 T4.3–T4.4：`roll / candidates / weight_of / cond_ok / fire / find_def / cmd_resolve_choice` | T4.3–T4.4 完成 |
 
 ## 8. WeekLog / SaveSystem
 
