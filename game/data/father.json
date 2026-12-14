@@ -1,0 +1,12 @@
+{
+  "audit_weeks": [52, 104, 208, 312, 416, 520],
+  "pass_score": 60,
+  "favor_pass": 10,
+  "favor_fail": -15,
+  "max_fails": 3,
+  "rewards": {
+    "cash": {"amount": 150},
+    "talent": {"ability_min": 70, "ability_max": 85, "keep_weeks": 4},
+    "boost": {"mult": 1.10, "weeks": 26}
+  }
+}

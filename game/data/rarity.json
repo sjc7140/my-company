@@ -1,0 +1,9 @@
+{
+  "salary_k0": 0.85,
+  "salary_k1": 0.30,
+  "white":  {"ability_min": 30, "ability_max": 55,  "base_salary": 0.8, "prob": 0.65, "pos_traits": [0, 1], "neg_traits": [1, 2], "neg_severity": ["light"]},
+  "blue":   {"ability_min": 45, "ability_max": 70,  "base_salary": 1.3, "prob": 0.25, "pos_traits": [1, 1], "neg_traits": [0, 1], "neg_severity": ["light", "medium"]},
+  "purple": {"ability_min": 60, "ability_max": 85,  "base_salary": 2.2, "prob": 0.10, "pos_traits": [1, 2], "neg_traits": [0, 1], "neg_severity": ["heavy"]},
+  "orange": {"ability_min": 80, "ability_max": 100, "base_salary": 4.0, "prob": 0.0,  "pos_traits": [2, 2], "neg_traits": [1, 1], "neg_severity": ["fatal"]},
+  "quality_shift": {"corp_div": 500, "rep_div": 500, "hr_div": 2000, "min": -0.05, "max": 0.10, "mult": 0.5}
+}

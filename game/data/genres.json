@@ -1,0 +1,4 @@
+{
+  "list": ["RPG", "ACT", "SLG", "SIM", "ADV", "CAS"],
+  "names": {"RPG": "角色扮演", "ACT": "动作", "SLG": "策略", "SIM": "模拟经营", "ADV": "独立叙事", "CAS": "休闲"}
+}

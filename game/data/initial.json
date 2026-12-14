@@ -1,0 +1,12 @@
+{
+  "total_weeks": 520,
+  "start_year": 2015,
+  "company": {"cash": 500.0, "fame": 10.0, "reputation": 50.0, "corp_rating": 50.0, "father_favor": 60.0},
+  "office": {"id": "small", "seats": 8, "rent": 2.0},
+  "staff": {
+    "roles": ["director", "dev", "dev", "art", "qa", "hr", "market"],
+    "ability_min": 45,
+    "ability_max": 65,
+    "blue_threshold": 60
+  }
+}

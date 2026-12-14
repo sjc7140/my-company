@@ -15,6 +15,17 @@ config/description="游戏公司经营模拟 Demo（P0）"
 run/main_scene="res://ui/main.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
+[autoload]
+
+Config="*res://core/config.gd"
+Rng="*res://core/rng.gd"
+WeekLog="*res://core/week_log.gd"
+GameState="*res://core/game_state.gd"
+Systems="*res://core/systems.gd"
+Commands="*res://core/commands.gd"
+TimeController="*res://core/time_controller.gd"
+SaveSystem="*res://save/save_system.gd"
+
 [display]
 
 window/size/viewport_width=1280

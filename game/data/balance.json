@@ -1,0 +1,29 @@
+{
+  "output": {"dev_rate": 0.40, "art_rate": 0.25, "qa_rate": 0.08, "familiar_weeks": 2, "overtime_mult": 1.25, "buff_mult": 1.10},
+  "state_eff": {"happy": 1.05, "normal": 1.00, "down": 0.80, "quitting": 0.60},
+  "stress": {
+    "working": 3, "idle": -4, "overtime": 10, "outsource": 8,
+    "state_thresholds": {"normal": 40, "down": 70, "quitting": 90},
+    "motivate_base": 0.05, "motivate_hr_div": 2000, "motivate_max": 0.15, "neg_trait_chance": 0.20,
+    "quit_base": 0.25, "quit_hr_div": 1000, "quit_min": 0.10, "risk_show_hr": 60
+  },
+  "recruit": {
+    "apply_base": 1, "apply_fame_div": 25, "apply_corp_div": 40, "apply_min": 1, "apply_max": 6,
+    "site_count": 4, "refresh_costs": [2, 4, 8], "candidate_keep_weeks": 2, "empty_role_weight": 2,
+    "error_base": 15, "error_hr_div": 10, "error_min": 2,
+    "will_apply": 80, "will_site": 55, "will_corp_k": 0.4, "will_fame_k": 0.2, "will_fame_ref": 10,
+    "will_min": 5, "will_max": 95, "raise_salary": 0.20, "raise_will": 25, "min_cash_weeks": 2
+  },
+  "outsource": {"rate": 0.03},
+  "expert": {
+    "roles": ["dev", "art", "qa"],
+    "tiers": {"normal": {"ability": 55, "cost": 3.0}, "senior": {"ability": 70, "cost": 5.5}, "top": {"ability": 85, "cost": 8.5}}
+  },
+  "fire": {"severance_weeks": 2, "corp_rating": -1, "team_stress": 2},
+  "quit": {"corp_rating": -1},
+  "project": {
+    "director_genres": [{"min_ability": 0, "count": 2}, {"min_ability": 50, "count": 4}, {"min_ability": 70, "count": 6}]
+  },
+  "market": {"heat_init_min": 0.85, "heat_init_max": 1.15, "heat_period": 26, "heat_drift": 0.12, "heat_revert": 0.2, "heat_min": 0.70, "heat_max": 1.30},
+  "sales": {"tail": [1.00, 0.55, 0.35, 0.24, 0.17, 0.12, 0.08, 0.05]}
+}
