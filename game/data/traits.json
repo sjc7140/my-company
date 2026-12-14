@@ -1,0 +1,28 @@
+{
+  "list": [
+    {"id": "P01", "name": "快手", "polarity": "pos", "effects": [{"stat": "output", "op": "mul", "value": 1.10}]},
+    {"id": "P02", "name": "细致", "polarity": "pos", "effects": [{"stat": "qa_output", "op": "mul", "value": 1.20, "condition": "role:qa"}]},
+    {"id": "P03", "name": "抗压", "polarity": "pos", "effects": [{"stat": "stress_gain", "op": "mul", "value": 0.70}]},
+    {"id": "P04", "name": "乐天派", "polarity": "pos", "effects": [{"stat": "stress_flat", "op": "add", "value": -1}]},
+    {"id": "P05", "name": "美学天赋", "polarity": "pos", "effects": [{"stat": "art_output", "op": "mul", "value": 1.15}]},
+    {"id": "P06", "name": "架构师", "polarity": "pos", "effects": [{"stat": "dev_output", "op": "mul", "value": 1.15}]},
+    {"id": "P07", "name": "卷王", "polarity": "pos", "effects": [{"stat": "overtime_mult", "op": "set", "value": 1.40}]},
+    {"id": "P08", "name": "导师", "polarity": "pos", "effects": [{"stat": "mentor", "op": "set", "value": 1}]},
+    {"id": "P09", "name": "社交达人", "polarity": "pos", "effects": [{"stat": "apply_bonus", "op": "add", "value": 1, "condition": "role:hr"}]},
+    {"id": "P10", "name": "数据敏感", "polarity": "pos", "effects": [{"stat": "estimate_width", "op": "add", "value": -0.05, "condition": "role:market"}]},
+    {"id": "P11", "name": "低调", "polarity": "pos", "effects": [{"stat": "salary", "op": "mul", "value": 0.90}]},
+    {"id": "P12", "name": "灵感型", "polarity": "pos", "effects": [{"stat": "boost_chance", "op": "add", "value": 0.10}]},
+    {"id": "N01", "name": "拖延", "polarity": "neg", "severity": "light", "effects": [{"stat": "output", "op": "mul", "value": 0.90}]},
+    {"id": "N02", "name": "粗心", "polarity": "neg", "severity": "light", "effects": [{"stat": "project_bug", "op": "mul", "value": 1.05}]},
+    {"id": "N03", "name": "玻璃心", "polarity": "neg", "severity": "medium", "effects": [{"stat": "stress_gain", "op": "mul", "value": 1.30}]},
+    {"id": "N04", "name": "摸鱼", "polarity": "neg", "severity": "medium", "effects": [{"stat": "zero_chance", "op": "add", "value": 0.15}]},
+    {"id": "N05", "name": "贪财", "polarity": "neg", "severity": "light", "effects": [{"stat": "salary", "op": "mul", "value": 1.15}]},
+    {"id": "N06", "name": "刺头", "polarity": "neg", "severity": "medium", "effects": [{"stat": "team_stress", "op": "add", "value": 1}]},
+    {"id": "N07", "name": "跳槽惯犯", "polarity": "neg", "severity": "heavy", "effects": [{"stat": "quit_mult", "op": "mul", "value": 1.50}]},
+    {"id": "N08", "name": "迟到", "polarity": "neg", "severity": "light", "effects": [{"stat": "state_eff", "op": "add", "value": -0.05}]},
+    {"id": "N09", "name": "偏科", "polarity": "neg", "severity": "heavy", "effects": [{"stat": "quality_ability", "op": "add", "value": -5}]},
+    {"id": "N10", "name": "讨厌加班", "polarity": "neg", "severity": "medium", "effects": [{"stat": "stress_flat", "op": "add", "value": 5, "condition": "overtime"}]},
+    {"id": "N11", "name": "夸大其词", "polarity": "neg", "severity": "light", "effects": [{"stat": "shown_ability", "op": "add", "value": 10}]},
+    {"id": "N12", "name": "健康不佳", "polarity": "neg", "severity": "fatal", "effects": [{"stat": "absent_chance", "op": "add", "value": 0.05}]}
+  ]
+}

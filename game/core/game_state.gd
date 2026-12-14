@@ -74,14 +74,11 @@ func new_game(game_seed: int) -> void:
 	_reset_defaults()
 	var lo := int(Config.get_value("initial.staff.ability_min"))
 	var hi := int(Config.get_value("initial.staff.ability_max"))
-	var blue := int(Config.get_value("initial.staff.blue_threshold"))
 	for role in Config.get_value("initial.staff.roles"):
 		var ab := Rng.randi_range(lo, hi, "init_ability")
-		var emp: Dictionary = Systems.employee.create_employee(str(role), "blue" if ab >= blue else "white", ab)
-		emp["familiar_weeks"] = int(Config.get_value("balance.output.familiar_weeks"))
-		emp["hire_week"] = 0
-		employees.append(emp)
+		employees.append(Systems.employee.create_initial(str(role), ab))
 	Systems.market.init_heat()
+	Systems.employee.refresh_candidates()
 	tutorial_trigger.emit("start")
 	state_changed.emit()
 

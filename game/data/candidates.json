@@ -1,0 +1,21 @@
+{
+  "templates": [
+    {"name": "林浩", "role": "dev"}, {"name": "陈思远", "role": "dev"}, {"name": "王磊", "role": "dev"},
+    {"name": "赵子轩", "role": "dev"}, {"name": "周明", "role": "dev"}, {"name": "吴凡", "role": "dev"},
+    {"name": "郑雨萱", "role": "art"}, {"name": "孙悦", "role": "art"}, {"name": "李晓彤", "role": "art"},
+    {"name": "何佳怡", "role": "art"}, {"name": "高原", "role": "art"},
+    {"name": "马骁", "role": "qa"}, {"name": "罗婷", "role": "qa"}, {"name": "梁文", "role": "qa"},
+    {"name": "宋子豪", "role": "qa"}, {"name": "谢琳", "role": "qa"},
+    {"name": "韩冬", "role": "director"}, {"name": "唐一鸣", "role": "director"}, {"name": "冯远征", "role": "director"},
+    {"name": "曹静", "role": "director"}, {"name": "许诺", "role": "hr"}, {"name": "邓颖", "role": "hr"},
+    {"name": "彭欣", "role": "hr"}, {"name": "曾琪", "role": "hr"}, {"name": "肖楠", "role": "market"},
+    {"name": "田野", "role": "market"}, {"name": "董洁", "role": "market"}, {"name": "袁博", "role": "market"},
+    {"name": "潘磊", "role": "dev"}, {"name": "蒋雯", "role": "art"}, {"name": "蔡坤", "role": "qa"},
+    {"name": "杜若", "role": "market"}
+  ],
+  "orange_placeholders": [
+    {"name": "传奇制作人（占位）", "role": "director", "rarity": "orange", "recruitable": false},
+    {"name": "天才程序（占位）", "role": "dev", "rarity": "orange", "recruitable": false},
+    {"name": "殿堂画师（占位）", "role": "art", "rarity": "orange", "recruitable": false}
+  ]
+}

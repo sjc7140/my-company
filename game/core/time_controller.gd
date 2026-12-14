@@ -41,6 +41,7 @@ func _step1_begin() -> void:
 
 
 func _step9_cleanup() -> void:
+	Systems.employee.advance_week()
 	Systems.employee.refresh_candidates()
 	Systems.market.tick()
 	var kept: Array = []
