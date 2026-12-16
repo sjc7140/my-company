@@ -49,7 +49,23 @@ func show_summary() -> void:
 	_build_section("economy_expense", "支出明细")
 	_build_section("event", "事件")
 	_build_section("attribute", "属性变化")
+	_build_flavor()
 	_overlay.visible = true
+
+
+## 纯展示：本周新闻 + 结算小语（不消耗 Rng）。
+func _build_flavor() -> void:
+	var w := GameState.week_index
+	var gl: Array = Config.get_value("genres.list", [])
+	var g := str(gl[posmod(w, gl.size())]) if not gl.is_empty() else ""
+	var vars := {"genre": str(Config.get_value("genres.names." + g, g)), "company": str(GameState.company.get("name", "本公司"))}
+	for line in ["【行业快讯】" + TextDB.pick_stable("news", "industry", w, vars),
+			"【市场】" + TextDB.pick_stable("news", "genre_hot" if Systems.market.heat_of(g) >= 1.0 else "genre_cold", w, vars),
+			TextDB.pick_stable("tips", "week_end", w, vars)]:
+		var l := Label.new()
+		l.text = str(line)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_scroll.add_child(l)
 
 
 func _build_section(cat: String, heading: String) -> void:

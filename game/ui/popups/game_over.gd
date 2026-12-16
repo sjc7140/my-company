@@ -24,6 +24,7 @@ func show_over(reason: String) -> void:
 	_rebuild_body()
 	_title.text = "经营失败"
 	_add_line(_lose_text(reason))
+	_add_line("父亲：「%s」" % TextDB.pick_stable("father", "ending_bad", GameState.week_index))
 	_add_line("别灰心：下一局先稳住现金流，再谈扩张。")
 	_add_buttons()
 
@@ -31,6 +32,7 @@ func show_over(reason: String) -> void:
 func show_victory(result: Dictionary) -> void:
 	_rebuild_body()
 	_title.text = "通关结算"
+	_add_line("父亲：「%s」" % TextDB.pick_stable("father", "ending_good", GameState.week_index))
 	_add_line("总分：%.1f" % float(result.get("score", 0.0)))
 	_add_line("评级：%s" % _grade_text(str(result.get("grade", "D"))))
 	_add_line("结局：%s" % _ending_text(str(result.get("ending_tag", "none"))))

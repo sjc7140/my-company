@@ -29,7 +29,7 @@ func show_reward() -> void:
 		return
 	_rebuild_body()
 	_title.text = "父亲审核通过！请三选一"
-	_status.text = ""
+	_status.text = "父亲：「%s」" % TextDB.pick_stable("father", "reward", GameState.week_index)
 	for opt in (pc.get("options", []) as Array):
 		_add_reward_button(str(opt))
 	_add_close()

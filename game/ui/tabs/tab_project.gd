@@ -74,6 +74,10 @@ func _build_form(parent: Control) -> void:
 	_form_name = LineEdit.new()
 	_form_name.placeholder_text = "项目名称"
 	box.add_child(_form_name)
+	var rnd := Button.new()
+	rnd.text = "随机取名"
+	rnd.pressed.connect(_on_random_name)
+	box.add_child(rnd)
 	_form_genre = _option_button(_genre_pairs(), "")
 	box.add_child(_field("类型", _form_genre))
 	_form_size = _option_button(_size_pairs(), "")
@@ -95,6 +99,19 @@ func _build_form(parent: Control) -> void:
 func _on_new_project_pressed() -> void:
 	form_open = not form_open
 	refresh()
+
+
+var _name_seq := 0
+
+
+## 按当前类型从 project_names 取名（不消耗 Rng）。
+func _on_random_name() -> void:
+	_name_seq += 1
+	var g := str(_form_genre.get_item_metadata(_form_genre.selected)) if _form_genre.selected >= 0 else ""
+	var n: String = TextDB.pick_stable("projects", "genre." + g, GameState.week_index * 97 + _name_seq)
+	if n.is_empty():
+		n = TextDB.pick_stable("projects", "prefix", _name_seq) + TextDB.pick_stable("projects", "suffix", _name_seq * 7)
+	_form_name.text = n
 
 
 func _on_create_pressed() -> void:

@@ -61,9 +61,22 @@ func _card(emp: Dictionary) -> PanelContainer:
 	v.add_child(_familiar_line(emp))
 	v.add_child(_assignment_line(emp))
 	v.add_child(_trait_line(emp))
+	v.add_child(_quote_line(emp))
 	v.add_child(_button_row(emp))
 	panel.add_child(v)
 	return panel
+
+
+## 员工台词（纯展示，按状态，每周稳定）。
+func _quote_line(emp: Dictionary) -> Label:
+	var key := str(emp.get("state", ""))
+	if not TextDB.has_pool("employees", key):
+		key = "working" if emp.get("assignment") != null else "idle"
+	var l := Label.new()
+	l.text = "💬 " + TextDB.pick_stable("employees", key, int(emp["id"]) * 53 + GameState.week_index, {"emp": str(emp["name"])})
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", 12)
+	return l
 
 
 func _head(emp: Dictionary) -> HBoxContainer:
