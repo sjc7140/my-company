@@ -265,6 +265,34 @@ func _build_sales_panel(parent: Control, p: Dictionary) -> void:
 	_build_sales_chart(parent, int(p["id"]))
 	_build_finance_summary(parent, p)
 	_build_launch_info(parent, p)
+	_build_comments(parent, p)
+
+
+## 玩家社区评论（纯展示，按品质档 + 类型稳定抽取）。
+func _build_comments(parent: Control, p: Dictionary) -> void:
+	var l: Dictionary = p.get("launch", {})
+	var q := float(l.get("quality", 0.0))
+	var id := int(p["id"])
+	var keys: Array = [_comment_tier(q), _comment_tier(q), "genre." + str(p.get("genre", ""))]
+	if float(l.get("bug_ratio", 0.0)) > float(Config.get_value("balance.reputation.bug_ratio_bad", 1.0)):
+		keys.append("bug_many")
+	parent.add_child(_label("玩家社区评论"))
+	var vars := {"project": str(p.get("name", "")), "genre": _genre_label(str(p.get("genre", "")))}
+	for i in keys.size():
+		var txt: String = TextDB.pick_stable("comments", str(keys[i]), id * 31 + i, vars)
+		if txt.is_empty():
+			continue
+		var nick: String = TextDB.pick_stable("comments", "nick", id * 17 + i)
+		var lb := _label("「%s」%s" % [nick, txt])
+		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		parent.add_child(lb)
+
+
+func _comment_tier(q: float) -> String:
+	for row in [[85.0, "q_masterpiece"], [70.0, "q_good"], [55.0, "q_ok"], [40.0, "q_bad"]]:
+		if q >= float(row[0]):
+			return str(row[1])
+	return "q_trash"
 
 
 func _build_sales_chart(parent: Control, project_id: int) -> void:

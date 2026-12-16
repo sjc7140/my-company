@@ -42,6 +42,7 @@ Config.errors: Array            # 校验失败信息，非空即为配置错误
 | traits.json / candidates.json | 特质、候选人模板 | employee（待建） |
 | project_sizes.json / channels.json / pricing.json | 体量、渠道、定价 | project（待建） |
 | events.json | 18 个事件 | event（已建） |
+| text/<类型>/*.json | 纯展示文本（events/news/father/comments/employees/projects/tips），由 TextDB 加载 | lead（M8） |
 | tutorial.json | 教程卡 | ui（已建） |
 
 ## 3. Rng
@@ -205,6 +206,18 @@ ui/main.tscn（Main Control）
 - 教程触发：GameState 发 `tutorial_trigger`（start），main.gd 在命令后检查 hire/familiar/project/test/launch/settle/cashflow/audit 并写 `tutorial_seen`。
 
 M5 实现文件清单：`ui/main.gd`、`ui/top_bar.gd`、`ui/tabs/tab_project.gd`、`tab_employee.gd`、`tab_recruit.gd`、`tab_finance.gd`、`tab_company.gd`、`tab_help.gd`、`ui/popups/week_summary.gd`、`launch_panel.gd`、`reward_choice.gd`、`event_choice.gd`、`award_popup.gd`、`game_over.gd`、`tutorial.gd`、`data/tutorial.json`、`tests/unit/test_m5.gd`。
+
+### M8 文本资源
+
+```gdscript
+TextDB.pick(cat, key, vars={}, fallback="") -> String   # Rng 带 tag 抽取，替换 {var}
+TextDB.pick_n(cat, key, n, vars={}) -> Array
+TextDB.pick_stable(cat, key, key_id, vars={}) -> String  # 不消耗 Rng，UI 展示用
+TextDB.has_pool(cat, key) -> bool / pool(cat, key) -> Array / errors: Array
+```
+- Autoload 第 9 位 `TextDB`（core/text_db.gd），加载 `data/text/<类型>/*.json`，格式 `{"pools": {key: [文本]}}`。
+- events.json 扩充至 E01–E30（E19–E30 仅用现有 target/op）。
+- 接入：事件弹窗标题/描述/按钮文案；项目页已上线项目显示社区评论（纯展示）。
 
 ### M6/M7 补充
 

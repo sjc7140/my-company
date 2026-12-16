@@ -39,7 +39,7 @@ func _run() -> void:
 	var er: RefCounted = sys.effect_resolver
 	var ev: RefCounted = sys.event
 	_ok("config", cfg.errors.is_empty())
-	_eq("events_n", (cfg.get_value("events.list") as Array).size(), 18)
+	_eq("events_n", (cfg.get_value("events.list") as Array).size(), 30)  # M8 扩充 E19–E30
 	# T4.1 热度
 	gs.new_game(11)
 	for g in gs.market["heat"]:

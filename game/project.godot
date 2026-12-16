@@ -25,6 +25,7 @@ Systems="*res://core/systems.gd"
 Commands="*res://core/commands.gd"
 TimeController="*res://core/time_controller.gd"
 SaveSystem="*res://save/save_system.gd"
+TextDB="*res://core/text_db.gd"
 
 [display]
 

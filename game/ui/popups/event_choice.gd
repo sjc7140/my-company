@@ -29,8 +29,9 @@ func show_event() -> void:
 		return
 	var ev_id := str(pc.get("event_id", ""))
 	_rebuild_body()
-	_title.text = "突发事件：%s" % _event_name(ev_id)
-	_status.text = ""
+	var vars := _vars(pc)
+	_title.text = "突发事件：%s" % TextDB.pick("events", ev_id + ".title", vars, _event_name(ev_id))
+	_status.text = TextDB.pick("events", ev_id + ".desc", vars, "")
 	for opt in (pc.get("options", []) as Array):
 		_add_option_button(ev_id, str(opt))
 	_add_close()
@@ -42,12 +43,22 @@ func _event_name(id: String) -> String:
 	return str(ev.get("name", id)) if not ev.is_empty() else id
 
 
+func _vars(pc: Dictionary) -> Dictionary:
+	var v := {"company": str(GameState.company.get("name", "本公司"))}
+	for e in GameState.employees:
+		if int(e["id"]) == int(pc.get("emp_id", -1)):
+			v["emp"] = str(e["name"])
+	return v
+
+
 func _option_label(id: String, option: String) -> String:
 	var ev: Dictionary = Systems.event.find_def(id)
 	var choice: Dictionary = ev.get("choice", {}) if not ev.is_empty() else {}
 	var v: Variant = choice.get(option, null)
 	if v is String and not str(v).is_empty():
 		return str(v)
+	if TextDB.has_pool("events", "%s.%s" % [id, option]):
+		return TextDB.pool("events", "%s.%s" % [id, option])[0]
 	return str(OPTION_LABELS.get(option, option))
 
 
