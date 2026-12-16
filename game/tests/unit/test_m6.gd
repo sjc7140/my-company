@@ -40,8 +40,8 @@ func _run() -> void:
 	_eq("cash_restored", gs.company["cash"], 123.5)
 	_eq("week_restored", gs.week_index, 77)
 	# 哈希确定性：连续两次存读，状态哈希一致
-	var h1: int = int(sv.state_hash(gs.to_dict()))
 	gs.company["fame"] = 55.0
+	var h1: int = int(sv.state_hash(gs.to_dict()))
 	_eq("autosave3", sv.autosave(), true)
 	_eq("load_auto2", sv.load_auto(), true)
 	_eq("hash_stable", int(sv.state_hash(gs.to_dict())), h1)
@@ -60,7 +60,8 @@ func _run() -> void:
 	sv.autosave()
 	sv.load_auto()
 	_eq("rng_roundtrip", gs.to_dict()["rng"], rng_before)
-	print("OK: M6 存档/迁移/哈希通过")
+	if _fails == 0:
+		print("OK: M6 存档/迁移/哈希通过")
 
 
 func _remove_file(name: String) -> void:

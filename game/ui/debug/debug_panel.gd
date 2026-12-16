@@ -63,22 +63,22 @@ func _btn(text: String, cb: Callable) -> Button:
 
 func _fields() -> void:
 	_cash = _label_row("现金：见下")
-	_box.add_child(_label_row("加资金（万）"))
+	_label_row("加资金（万）")
 	var cash_in := LineEdit.new()
-	cash_in.placeholder = "100"
+	cash_in.placeholder_text = "100"
 	_box.add_child(cash_in)
 	_btn("加资金", func(): _add_cash(cash_in.text))
-	_box.add_child(_label_row("设置属性 fame/rep/corp/favor（逗号分隔）"))
+	_label_row("设置属性 fame/rep/corp/favor（逗号分隔）")
 	var attr_in := LineEdit.new()
-	attr_in.placeholder = "10,50,50,60"
+	attr_in.placeholder_text = "10,50,50,60"
 	_box.add_child(attr_in)
 	_btn("设置属性", func(): _set_attrs(attr_in.text))
-	_box.add_child(_label_row("跳到第 N 周（循环 end_week，不跳结算）"))
-	_week_in.placeholder = "104"
+	_label_row("跳到第 N 周（循环 end_week，不跳结算）")
+	_week_in.placeholder_text = "104"
 	_box.add_child(_week_in)
 	_btn("跳转", func(): _jump_week(_week_in.text))
-	_box.add_child(_label_row("生成指定品质的项目并直接上线"))
-	_quality_in.placeholder = "80"
+	_label_row("生成指定品质的项目并直接上线")
+	_quality_in.placeholder_text = "80"
 	_box.add_child(_quality_in)
 	_btn("生成并上线", func(): _make_quality_project(_quality_in.text))
 	_btn("查看真实能力/Bug", func(): _show_truth())
